@@ -1,0 +1,4 @@
+run,hours,Md_g,Sand,Coarse silt,Medium silt,Fine silt,Clay,Total,blank used,started after blank run (min),sheet
+sim_feather2,2.00,40.000,0.1471,0.1182,0.6471,,,,live: sim_blank_feather_raw.csv,0,sim_feather2.csv
+sim_feather3,2.00,40.000,0.1478,0.1172,0.6471,,,,live: sim_blank_feather_raw.csv,10,sim_feather3.csv
+sim_blank_feather,3.00,40.000,0.1471,0.1182,0.6475,,,,live: sim_blank_feather_raw.csv,0,sim_blank_feather.csv

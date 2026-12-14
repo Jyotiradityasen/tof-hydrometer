@@ -1,0 +1,14 @@
+# Inputs for one sample. Copy this file, fill in what you know, delete what you don't.
+# Use it with:   py analyze_psd.py run3_raw.csv --inputs run3_inputs.txt --by JS
+# (--by = your initials; they go into the sheet next to every value from this file)
+
+md  = 40.81      # oven-dry soil mass, g            (OR give mt and w below instead)
+mt  = 41.80      # air-dry soil mass in the cylinder, g
+w   = 0.024      # gravimetric water content as a DECIMAL (2.4 % -> 0.024)
+gs  = 2.65       # soil particle density, g/cm3      (default 2.65)
+rd  = 5.0        # offset reading rd,m, g/L          (default 5.0)
+                 #   rd = 5.2@21.5  also says it was read at 21.5 C
+                 #   NOTE: rd here REPLACES every blank typed on the Feather (one value for the run)
+rd_at = 120:5.3  # a blank read at minute 120 but typed later (ADDED to the Feather's ones)
+rd_at = 600:5.6@21.0   # one line per reading; @ = temperature it was read at (optional)
+v   = 1000       # Vsp suspension volume, mL          (default 1000)
