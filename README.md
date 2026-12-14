@@ -2,7 +2,9 @@
 
 An automated soil hydrometer test. A time-of-flight (ToF) distance sensor sits above a 152H hydrometer and logs its height every 5 seconds for a 12-hour particle-size test. A PC script turns the log into a lab sheet (percent finer vs particle diameter, sand/silt/clay fractions) and graphs.
 
-It replicates Murad, Jones & Minasny (2020), *Soil Science Society of America Journal* 84:690–699, [doi:10.1002/saj2.20053](https://doi.org/10.1002/saj2.20053). Built at the Mascitti Turf Lab, UMass Amherst.
+It replicates Murad, Jones & Minasny (2020), *Soil Science Society of America Journal* 84:690–699, [doi:10.1002/saj2.20053](https://doi.org/10.1002/saj2.20053).
+
+**Author:** Jyotiraditya Sen ([@Jyotiradityasen](https://github.com/Jyotiradityasen)), Mascitti Turf Lab, UMass Amherst.
 
 <p align="center"><img src="docs/images/lab_setup.jpg" width="380" alt="ToF column in the lab"></p>
 
