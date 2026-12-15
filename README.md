@@ -42,6 +42,7 @@ It replicates Murad, Jones & Minasny (2020), *Soil Science Society of America Jo
 
 - **VL6180X** → the Feather's STEMMA QT socket (on the back of the board).
 - **DS18B20**: red → 3V, blue/black → GND, yellow → **pin 5**, and a 4.7 kΩ resistor between pin 5 and 3V.
+- **Pin check:** with the USB end at the top, pin 5 is the **3rd pin from the bottom** on the 12-pin side; 3V and GND are the 2nd and 4th pins from the top on the 16-pin side.
 - **Buttons** on the Feather: D1 = start, D2 = stop.
 
 With the live blank: multiplexer **IN** → Feather QT socket (100 mm cable), sample sensor → multiplexer **port 0**, blank sensor → **port 1**. Only one temperature probe, in the sample cylinder; the blank stands next to it at the same temperature.
@@ -167,8 +168,11 @@ Readings are smoothed (rolling mean over 10% of elapsed time, the blank over at 
 |---|---|
 | Stuck on "Compiling sketch" | the first compile takes 5–10 minutes; wait |
 | Errors after the IDE updated esp32 to 4.x | reinstall esp32 **3.3.12** in the Boards Manager |
-| Upload fails / port busy | hold D0, tap Reset, upload, tap Reset again |
-| `DS18B20:MISSING` or temperature blank | check pin 5, 3V, GND and the 4.7 kΩ resistor, then tap Reset |
+| Upload fails / port busy | **upload mode:** hold D0, press and release Reset, then let go of D0. Upload. When it says "Hard resetting via RTS pin", press **Reset** once to start the program |
+| Screen still shows "Adafruit Feather ESP32-S3 TFT Demo" | the hydrometer program is not on the board; upload `ToF_Hydrometer.ino` |
+| Screen goes black after the upload | normal: the hydrometer program does not use the screen |
+| Upload done, but the Serial Monitor shows nothing | press Reset, wait 5 s, pick the port again in Tools → Port, 115200 baud + New Line, type `i`. On a new PC also set **USB CDC On Boot = Enabled** and upload again |
+| `DS18B20:MISSING` or temperature blank | the data jumper must be on **pin 5 = 3rd pin from the bottom** (Reset-button end) of the 12-pin side, not the 3rd from the top (that is USB 5V). The jumper, the probe's data wire and the resistor must share **one** breadboard row; the resistor's other leg goes in the + rail. Then press Reset |
 | "The Feather is not answering" | tap Reset (not D0), wait 5 s, try again |
 | `COM3 is busy` / Access denied | close Arduino IDE |
 | `can't open file 'download_log.py'` | run it from the `analysis` folder |
